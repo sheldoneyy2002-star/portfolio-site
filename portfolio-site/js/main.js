@@ -128,7 +128,19 @@ function initParticleCanvas() {
     mouse.y = -1000;
   });
 
-  const nodeCount = Math.min(width > 1024 ? 65 : 35, 80);
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches[0]) {
+      mouse.x = e.touches[0].clientX;
+      mouse.y = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    mouse.x = -1000;
+    mouse.y = -1000;
+  });
+
+  const nodeCount = Math.min(width > 1024 ? 65 : (width > 600 ? 35 : 22), 80);
 
   for (let i = 0; i < nodeCount; i++) {
     nodes.push({
@@ -548,23 +560,62 @@ function showToast(msg) {
 function initNavigation() {
   const toggleBtn = document.querySelector('.nav__toggle');
   const navMenu = document.getElementById('nav-menu');
+  const navBackdrop = document.getElementById('nav-backdrop');
   const navLinks = document.querySelectorAll('.nav__menu a');
   const sections = document.querySelectorAll('section[id]');
+  const burgerIcon = toggleBtn ? toggleBtn.querySelector('.burger-icon') : null;
+  const closeIcon = toggleBtn ? toggleBtn.querySelector('.close-icon') : null;
+
+  function openMenu() {
+    if (!navMenu) return;
+    navMenu.classList.add('open');
+    if (navBackdrop) navBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+    if (burgerIcon) burgerIcon.style.display = 'none';
+    if (closeIcon) closeIcon.style.display = 'block';
+  }
+
+  function closeMenu() {
+    if (!navMenu) return;
+    navMenu.classList.remove('open');
+    if (navBackdrop) navBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    if (burgerIcon) burgerIcon.style.display = 'block';
+    if (closeIcon) closeIcon.style.display = 'none';
+  }
 
   if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('open');
-      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navMenu.classList.contains('open');
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
     });
   }
 
+  if (navBackdrop) {
+    navBackdrop.addEventListener('click', closeMenu);
+  }
+
   navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (navMenu && navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
+    link.addEventListener('click', closeMenu);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu && navMenu.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && navMenu && navMenu.classList.contains('open')) {
+      closeMenu();
+    }
   });
 
   window.addEventListener('scroll', () => {

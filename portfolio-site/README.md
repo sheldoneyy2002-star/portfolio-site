@@ -11,8 +11,11 @@
 
 ## 🌟 Live Demo & Deployment
 
-- **Live URL**: [https://sheldoneyy2002-star.github.io/portfolio-site/](https://sheldoneyy2002-star.github.io/portfolio-site/)
-- **Local Access**: Open `index.html` in any modern web browser.
+- **Live Public URL**: [https://sheldoneyy2002-star.github.io/portfolio-site/](https://sheldoneyy2002-star.github.io/portfolio-site/)
+- **100% Mobile & Tablet Optimized**: Fully responsive with iOS/Android touch drawer, smooth scrolling, and adaptive typography.
+- **Automated Deployment**: Powered by GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`.
+- **Alternative Free 1-Click Hosting**: Fully compatible with Vercel and Netlify.
+- **Local Access**: Open `index.html` in any web browser or mobile emulator.
 
 ---
 
