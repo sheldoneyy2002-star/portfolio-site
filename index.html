@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06090f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -183,8 +183,8 @@
         <p>Combining rigorous computer applications training with formal cybersecurity distinction and production-ready enterprise architectures.</p>
       </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
-        <div class="card" style="padding: 2rem;">
+      <div class="about-grid">
+        <div class="card about-card">
           <h3 style="color: var(--accent-cyan); margin-bottom: 1rem; font-size: 1.3rem;">Career Mission</h3>
           <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.7;">
             Highly motivated and quick-learning MCA graduate with a strong foundation in programming, web technologies, and database management. Eager to apply technical knowledge and problem-solving skills in a dynamic IT environment.
@@ -194,7 +194,7 @@
           </p>
         </div>
 
-        <div class="card" style="padding: 2rem;">
+        <div class="card about-card">
           <h3 style="color: var(--accent-emerald); margin-bottom: 1rem; font-size: 1.3rem;">Key Profile Highlights</h3>
           <ul class="timeline-bullets" style="margin-top: 0;">
             <li><strong>Current Location:</strong> Muscat, Oman (Available for on-site & remote roles).</li>
@@ -382,26 +382,26 @@
 
       <div class="projects-grid">
         <!-- Flagship Project: Task Management & Ticket Raising System (Seldon) -->
-        <article class="project-card" style="grid-column: 1 / -1; border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(180deg, rgba(16, 23, 38, 0.95) 0%, rgba(13, 18, 30, 0.98) 100%);">
-          <div class="project-visual" style="height: 220px; background: linear-gradient(135deg, #091322 0%, #1e1b4b 50%, #0c4a6e 100%);">
-            <span class="project-tag-pill" style="border-color: #38bdf8; background: rgba(7, 9, 14, 0.9); font-weight: 700;">★ FLAGSHIP ENTERPRISE SYSTEM</span>
-            <div style="display: flex; align-items: center; gap: 2rem;">
-              <i class="devicon-codeigniter-plain colored" style="font-size: 3.8rem;"></i>
-              <i class="devicon-postgresql-plain colored" style="font-size: 3.5rem;"></i>
-              <i class="devicon-bootstrap-plain colored" style="font-size: 3.5rem;"></i>
+        <article class="project-card project-card--flagship">
+          <div class="project-visual project-flagship-visual">
+            <span class="project-tag-pill flagship-tag-pill">★ FLAGSHIP ENTERPRISE SYSTEM</span>
+            <div class="project-flagship-icons">
+              <i class="devicon-codeigniter-plain colored flagship-icon"></i>
+              <i class="devicon-postgresql-plain colored flagship-icon"></i>
+              <i class="devicon-bootstrap-plain colored flagship-icon"></i>
             </div>
           </div>
           <div class="project-content">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <div class="project-flagship-header">
               <div>
-                <h3 style="font-size: 1.75rem; color: #f8fafc; margin-bottom: 0.25rem;">Task Management & Ticket Raising System</h3>
-                <p style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 0;">Centralized Multi-Tier Enterprise Platform (MVC + Service Layer)</p>
+                <h3 class="project-flagship-title">Task Management & Ticket Raising System</h3>
+                <p class="project-flagship-subtitle">Centralized Multi-Tier Enterprise Platform (MVC + Service Layer)</p>
               </div>
-              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #10b981; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.25rem 0.65rem; border-radius: 9999px;">
+              <div class="project-flagship-badges">
+                <span class="badge-flagship-test">
                   ✓ 23 PHPUnit Tests (165 Assertions)
                 </span>
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #38bdf8; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); padding: 0.25rem 0.65rem; border-radius: 9999px;">
+                <span class="badge-flagship-db">
                   17 PostgreSQL Tables
                 </span>
               </div>
@@ -412,7 +412,7 @@
             </p>
 
             <!-- Architecture Grid Breakdown -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; background: rgba(0, 0, 0, 0.3); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color);">
+            <div class="architecture-grid">
               <div>
                 <strong style="color: var(--accent-cyan); font-size: 0.9rem; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem;">
                   🛡️ 4-Tier RBAC & Security Layer
@@ -777,30 +777,30 @@
 
           <div class="modal-section">
             <h3>2. Role-Based Access Control (RBAC) Matrix</h3>
-            <div style="overflow-x: auto;">
-              <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; margin-top: 0.5rem;">
+            <div class="table-responsive">
+              <table class="modal-table">
                 <thead>
-                  <tr style="border-bottom: 2px solid var(--border-color); color: var(--accent-cyan);">
-                    <th style="padding: 0.5rem;">Role</th>
-                    <th style="padding: 0.5rem;">Key Capabilities</th>
+                  <tr>
+                    <th>Role</th>
+                    <th>Key Capabilities</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr style="border-bottom: 1px solid var(--border-color);">
-                    <td style="padding: 0.5rem; font-weight: 600;">Administrator</td>
-                    <td style="padding: 0.5rem; color: var(--text-secondary);">Full system control: users, products, modules, statuses, tasks, tickets, reports, and security audit logs.</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid var(--border-color);">
-                    <td style="padding: 0.5rem; font-weight: 600;">Coordinator</td>
-                    <td style="padding: 0.5rem; color: var(--text-secondary);">Task creation, assignment, ticket triage, ticket-to-task conversion, formal task closure, and analytical reports.</td>
-                  </tr>
-                  <tr style="border-bottom: 1px solid var(--border-color);">
-                    <td style="padding: 0.5rem; font-weight: 600;">Developer / Task Member</td>
-                    <td style="padding: 0.5rem; color: var(--text-secondary);">View assigned tasks, log daily progress updates (0–100%) with blocker alerts, submit comments, mark completed.</td>
+                  <tr>
+                    <td>Administrator</td>
+                    <td>Full system control: users, products, modules, statuses, tasks, tickets, reports, and security audit logs.</td>
                   </tr>
                   <tr>
-                    <td style="padding: 0.5rem; font-weight: 600;">Public Client</td>
-                    <td style="padding: 0.5rem; color: var(--text-secondary);">Accountless support ticket submission, 48-char secure token receipt, real-time ticket tracking, and isolated staff communication.</td>
+                    <td>Coordinator</td>
+                    <td>Task creation, assignment, ticket triage, ticket-to-task conversion, formal task closure, and analytical reports.</td>
+                  </tr>
+                  <tr>
+                    <td>Developer / Task Member</td>
+                    <td>View assigned tasks, log daily progress updates (0–100%) with blocker alerts, submit comments, mark completed.</td>
+                  </tr>
+                  <tr>
+                    <td>Public Client</td>
+                    <td>Accountless support ticket submission, 48-char secure token receipt, real-time ticket tracking, and isolated staff communication.</td>
                   </tr>
                 </tbody>
               </table>
@@ -882,6 +882,26 @@
       <path d="M18 15l-6-6-6 6" />
     </svg>
   </button>
+
+  <!-- Mobile Floating Quick-Action Bar (Sticky at bottom for phones & tablets) -->
+  <nav class="mobile-quickbar" aria-label="Mobile Quick Contact Actions">
+    <a href="tel:+96876386580" class="quickbar-action" title="Call Sheldon Vinoth Kumar">
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+      <span>Call</span>
+    </a>
+    <a href="https://wa.me/96876386580?text=Hello%20Sheldon,%20I%20reviewed%20your%20software%20developer%20portfolio" target="_blank" rel="noopener" class="quickbar-action quickbar-action--whatsapp" title="WhatsApp Sheldon">
+      <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="mailto:sheldoneyy2002@gmail.com?subject=Software%20Developer%20Opportunity%20-%20Sheldon%20Vinoth%20Kumar" class="quickbar-action" title="Email Sheldon">
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+      <span>Email</span>
+    </a>
+    <a href="#contact" class="quickbar-action quickbar-action--highlight" title="Hire Sheldon">
+      <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+      <span>Hire Me</span>
+    </a>
+  </nav>
 
   <script src="js/main.js"></script>
 </body>
